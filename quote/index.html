@@ -147,6 +147,13 @@ footer a:hover{color:#fff}
 @media(min-width:761px){footer{padding-bottom:30px}}
 @media(prefers-reduced-motion:reduce){.step{animation:none}html{scroll-behavior:auto}}
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1036498572807901');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1036498572807901&ev=PageView&noscript=1"></noscript>
 </head>
 <body>
 
@@ -345,7 +352,6 @@ function finish(note) {
   const body = `Hi, it's ${$('#fn').value.trim() || 'a new customer'}${city ? ' in ' + city : ''}. Here's a photo of what I need gone (${svc.toLowerCase()}).`;
   $('#smsBtn').href = 'sms:' + CONFIG.TEXT.e164 + '?&body=' + encodeURIComponent(body);
   show(5); $('#quiz').scrollIntoView({ block: 'start' });
-  if (window.fbq) fbq('track', 'Lead');
 }
 async function submit() {
   if ($('[name="company_website"]').value) return finish();
@@ -367,6 +373,7 @@ async function submit() {
     const r = await fetch(CONFIG.WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
     if (!r.ok) throw new Error(r.status);
     finish();
+    if (window.fbq) fbq('track', 'Lead', { content_name: 'Quote landing page', content_category: svc });
   } catch (e) { err("That didn't go through. Please try again or call " + CONFIG.CALL.display + '.'); }
   btn.disabled = false; btn.textContent = 'Get my quote';
 }
